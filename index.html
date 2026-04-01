@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashChat ⚡</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#0a0a0f] text-white min-h-screen flex items-center justify-center">
+
+  <!-- JOIN SCREEN -->
+  <div id="join-screen" class="w-full min-h-screen flex items-center justify-center p-4">
+    <div class="join-card w-full max-w-sm">
+      <!-- Logo -->
+      <div class="text-center mb-8">
+        <div class="logo-icon mx-auto mb-4">⚡</div>
+        <h1 class="text-4xl font-bold tracking-tight" style="font-family:'Space Grotesk',sans-serif">Flash<span class="text-[#a78bfa]">Chat</span></h1>
+        <p class="text-[#6b7280] mt-2 text-sm">Real-time. No login. Just chat.</p>
+      </div>
+
+      <!-- Input -->
+      <div class="space-y-4">
+        <div class="input-wrapper">
+          <input
+            id="name-input"
+            type="text"
+            placeholder="What's your name?"
+            maxlength="20"
+            class="join-input w-full px-5 py-4 rounded-2xl text-white placeholder-[#4b5563] outline-none text-base"
+          />
+        </div>
+
+        <button id="join-btn" class="join-btn w-full py-4 rounded-2xl font-semibold text-base tracking-wide transition-all">
+          Join the Chat →
+        </button>
+      </div>
+
+      <p class="text-center text-[#374151] text-xs mt-6">No account needed. Just your name.</p>
+    </div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div id="chat-screen" class="hidden w-full h-screen flex flex-col max-w-2xl mx-auto relative">
+
+    <!-- Header -->
+    <div class="chat-header flex items-center justify-between px-5 py-4 flex-shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="logo-sm">⚡</div>
+        <div>
+          <h2 class="font-bold text-base leading-tight" style="font-family:'Space Grotesk',sans-serif">FlashChat</h2>
+          <div id="online-status" class="text-xs text-[#a78bfa] flex items-center gap-1">
+            <span class="online-dot"></span>
+            <span id="online-count">1 online</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="my-name-badge" class="name-badge text-sm px-3 py-1 rounded-full font-medium"></span>
+        <button id="leave-btn" class="leave-btn text-sm px-3 py-2 rounded-xl">Leave</button>
+      </div>
+    </div>
+
+    <!-- Online Users (collapsible pill list) -->
+    <div id="users-bar" class="users-bar px-4 py-2 flex-shrink-0 overflow-x-auto flex gap-2 items-center"></div>
+
+    <!-- Messages -->
+    <div id="messages-container" class="flex-1 overflow-y-auto px-4 py-3 space-y-1 messages-area" style="overscroll-behavior:contain">
+      <div id="messages-list"></div>
+      <!-- Typing indicator -->
+      <div id="typing-indicator" class="hidden typing-bubble mb-2">
+        <span id="typing-text" class="text-xs text-[#9ca3af] italic"></span>
+        <span class="typing-dots"><span></span><span></span><span></span></span>
+      </div>
+      <div id="scroll-anchor"></div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area flex-shrink-0 px-4 py-3">
+      <div class="message-input-wrapper flex items-end gap-3">
+        <!-- Emoji Picker Toggle -->
+        <div class="relative">
+          <button id="emoji-btn" class="emoji-toggle-btn text-2xl leading-none flex-shrink-0" title="Emoji">😊</button>
+          <div id="emoji-picker" class="emoji-picker hidden absolute bottom-12 left-0 p-3 rounded-2xl grid grid-cols-8 gap-1 z-50"></div>
+        </div>
+
+        <!-- Text Input -->
+        <div class="flex-1 relative">
+          <textarea
+            id="message-input"
+            placeholder="Type a message..."
+            rows="1"
+            maxlength="500"
+            class="msg-textarea w-full px-4 py-3 pr-4 rounded-2xl resize-none outline-none text-sm leading-relaxed"
+          ></textarea>
+        </div>
+
+        <!-- Send Button -->
+        <button id="send-btn" class="send-btn flex-shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+            <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Firebase -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
